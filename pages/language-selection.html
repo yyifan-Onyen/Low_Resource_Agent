@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Language - Lesser-Taught Languages</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .selection-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 40px;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-4px);
+        }
+
+        .selection-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .selection-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            margin: 0 0 16px 0;
+        }
+
+        .selection-header p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            margin: 0;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .language-card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .language-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-color: #667eea;
+        }
+
+        .language-card:hover::before {
+            opacity: 1;
+        }
+
+        .language-native {
+            font-size: 72px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .language-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0 0 12px 0;
+        }
+
+        .language-subtitle {
+            font-size: 18px;
+            color: #4a5568;
+            margin: 0 0 24px 0;
+        }
+
+        .language-description {
+            font-size: 16px;
+            color: #718096;
+            line-height: 1.6;
+            margin: 0 0 30px 0;
+        }
+
+        .language-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .language-badge.coming-soon {
+            background: linear-gradient(135deg, #cbd5e0, #a0aec0);
+        }
+
+        .language-card.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .language-card.disabled:hover {
+            transform: none;
+            border-color: transparent;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .selection-header h1 {
+                font-size: 32px;
+            }
+
+            .selection-header p {
+                font-size: 16px;
+            }
+
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .language-native {
+                font-size: 56px;
+            }
+
+            .language-name {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="selection-container">
+        <a href="../index.html" class="back-button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back
+        </a>
+
+        <div class="selection-header">
+            <h1>Choose Your Language</h1>
+            <p>Select a language to begin your learning journey</p>
+        </div>
+
+        <div class="languages-grid">
+            <div class="language-card" onclick="window.location.href='mode-selection.html?lang=cherokee'">
+                <div class="language-native">ᏣᎳᎩ</div>
+                <h2 class="language-name">Cherokee</h2>
+                <p class="language-subtitle">Tsalagi</p>
+                <p class="language-description">
+                    Learn the Cherokee syllabary, pronunciation, and everyday phrases.
+                    Discover the rich cultural heritage of the Cherokee people.
+                </p>
+                <span class="language-badge">Available Now</span>
+            </div>
+
+            <!-- Placeholder for future languages -->
+            <div class="language-card disabled">
+                <div class="language-native">?</div>
+                <h2 class="language-name">More Languages</h2>
+                <p class="language-subtitle">Coming Soon</p>
+                <p class="language-description">
+                    We're working on adding more lesser-taught languages.
+                    Stay tuned for updates!
+                </p>
+                <span class="language-badge coming-soon">Coming Soon</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

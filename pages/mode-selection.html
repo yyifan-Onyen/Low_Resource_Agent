@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Learning Mode - Cherokee Study Agent</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .selection-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 40px;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-4px);
+        }
+
+        .selection-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .selection-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            margin: 0 0 16px 0;
+        }
+
+        .selection-header p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            margin: 0;
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .mode-card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-color: #667eea;
+        }
+
+        .mode-card:hover::before {
+            opacity: 1;
+        }
+
+        .mode-icon {
+            font-size: 72px;
+            margin-bottom: 24px;
+        }
+
+        .mode-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0 0 16px 0;
+        }
+
+        .mode-description {
+            font-size: 16px;
+            color: #718096;
+            line-height: 1.6;
+            margin: 0 0 30px 0;
+        }
+
+        .mode-features {
+            text-align: left;
+            margin: 0 0 30px 0;
+        }
+
+        .mode-features li {
+            color: #4a5568;
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .mode-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .mode-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .selection-header h1 {
+                font-size: 32px;
+            }
+
+            .selection-header p {
+                font-size: 16px;
+            }
+
+            .modes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mode-icon {
+                font-size: 56px;
+            }
+
+            .mode-name {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="selection-container">
+        <a href="language-selection.html" class="back-button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back
+        </a>
+
+        <div class="selection-header">
+            <h1>Choose Your Learning Mode</h1>
+            <p>Select how you want to learn Cherokee today</p>
+        </div>
+
+        <div class="modes-grid">
+            <div class="mode-card" onclick="window.location.href='chat.html?lang=cherokee&mode=learning'">
+                <div class="mode-icon">🗣️</div>
+                <h2 class="mode-name">Interactive Learning</h2>
+                <p class="mode-description">
+                    Engage in conversational learning with an AI tutor that adapts to your needs.
+                </p>
+                <ul class="mode-features">
+                    <li>Personalized lessons and explanations</li>
+                    <li>Learn syllabary and vocabulary</li>
+                    <li>Cultural context and history</li>
+                    <li>Ask questions anytime</li>
+                </ul>
+                <span class="mode-badge">Start Learning</span>
+            </div>
+
+            <div class="mode-card" onclick="window.location.href='speaking-practice.html?lang=cherokee'">
+                <div class="mode-icon">🎤</div>
+                <h2 class="mode-name">Speaking Practice</h2>
+                <p class="mode-description">
+                    Listen to correct Cherokee pronunciation and practice speaking.
+                </p>
+                <ul class="mode-features">
+                    <li>Hear native pronunciation</li>
+                    <li>15 common Cherokee words</li>
+                    <li>Practice at your own pace</li>
+                    <li>No recording needed</li>
+                </ul>
+                <span class="mode-badge">Practice Speaking</span>
+            </div>
+
+            <div class="mode-card" onclick="window.location.href='knowledge-test.html?lang=cherokee'">
+                <div class="mode-icon">📝</div>
+                <h2 class="mode-name">Knowledge Test</h2>
+                <p class="mode-description">
+                    Test your knowledge with AI-generated questions and receive instant feedback.
+                </p>
+                <ul class="mode-features">
+                    <li>AI-generated quiz questions</li>
+                    <li>Instant answer evaluation</li>
+                    <li>Continuous testing with memory</li>
+                    <li>Track your progress</li>
+                </ul>
+                <span class="mode-badge">Take Test</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

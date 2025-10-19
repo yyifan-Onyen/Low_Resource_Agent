@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Lesser-Taught Languages</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .intro-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .intro-header {
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .intro-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: white;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .intro-logo svg {
+            width: 60px;
+            height: 60px;
+            stroke: #667eea;
+        }
+
+        .intro-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: white;
+            margin: 0 0 20px 0;
+            letter-spacing: -1px;
+        }
+
+        .intro-subtitle {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.95);
+            margin: 0 auto;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .intro-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .feature-box {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-box.tbc {
+            opacity: 0.6;
+        }
+
+        .tbc-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #cbd5e0;
+            color: #2d3748;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .feature-emoji {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-box h3 {
+            font-size: 22px;
+            color: #2d3748;
+            margin: 0 0 12px 0;
+        }
+
+        .feature-box p {
+            font-size: 16px;
+            color: #4a5568;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 20px 60px;
+            font-size: 20px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: #f8f9fa;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .intro-title {
+                font-size: 36px;
+            }
+
+            .intro-subtitle {
+                font-size: 18px;
+            }
+
+            .intro-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="intro-container">
+        <div class="intro-header">
+            <div class="intro-logo">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="intro-title">Learn Lesser-Taught Languages</h1>
+            <p class="intro-subtitle">
+                Work Done By Tianming Liu's Lab
+            </p>
+        </div>
+
+        <div class="intro-features">
+            <div class="feature-box">
+                <div class="feature-emoji">🗣️</div>
+                <h3>Interactive Learning</h3>
+                <p>Engage with an AI tutor that adapts to your pace and learning style</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-emoji">📝</div>
+                <h3>Knowledge Test</h3>
+                <p>Test your understanding with AI-generated quizzes and get instant feedback</p>
+            </div>
+            <div class="feature-box tbc">
+                <span class="tbc-badge">TBC</span>
+                <div class="feature-emoji">🔤</div>
+                <h3>Authentic Writing Systems</h3>
+                <p>Learn native scripts, pronunciation, and transliteration systems</p>
+            </div>
+            <div class="feature-box tbc">
+                <span class="tbc-badge">TBC</span>
+                <div class="feature-emoji">💬</div>
+                <h3>Practical Phrases</h3>
+                <p>Master everyday expressions and cultural contexts</p>
+            </div>
+        </div>
+
+        <a href="pages/language-selection.html" class="cta-button">
+            Start Learning
+        </a>
+    </div>
+</body>
+</html>

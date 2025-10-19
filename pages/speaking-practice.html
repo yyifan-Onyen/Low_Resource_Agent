@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaking Practice - Cherokee Study Agent</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .practice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .word-display {
+            background: white;
+            border-radius: 24px;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .cherokee-word {
+            font-size: 72px;
+            color: #667eea;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .romanization {
+            font-size: 32px;
+            color: #4a5568;
+            margin-bottom: 12px;
+        }
+
+        .meaning {
+            font-size: 20px;
+            color: #718096;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 20px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-record {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-record:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-record.recording {
+            background: #dc3545;
+            animation: pulse 1.5s infinite;
+        }
+
+        .btn-listen {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-listen:hover {
+            background: #f0f4ff;
+            transform: translateY(-4px);
+        }
+
+        .btn-next {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .feedback {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 30px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-text {
+            font-size: 18px;
+            color: #2d3748;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .status-waiting {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .status-listening {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-processing {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .progress-info {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            color: white;
+        }
+    </style>
+</head>
+<body style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh;">
+    <div class="container" style="background: transparent;">
+        <!-- Header -->
+        <header class="header" style="background: rgba(255, 255, 255, 0.95);">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-text">Speaking Practice</span>
+            </div>
+            <div class="header-actions">
+                <a href="../index.html" class="btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Home
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="practice-container">
+            <div class="word-display">
+                <div class="cherokee-word" id="cherokeeWord">ᎣᏏᏲ</div>
+                <div class="romanization" id="romanization">Osiyo</div>
+                <div class="meaning" id="meaning">Hello</div>
+            </div>
+
+            <div class="controls">
+                <button class="btn-large btn-listen" id="listenBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-width="2"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Play Pronunciation
+                </button>
+
+                <button class="btn-large btn-next" id="nextBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="9 18 15 12 9 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Next Word
+                </button>
+            </div>
+
+            <div class="status-indicator status-waiting" id="statusIndicator">
+                Ready to practice
+            </div>
+
+            <div class="feedback">
+                <div class="feedback-text" id="feedbackText">
+                    Click "Play Pronunciation" to hear how to say the word
+                </div>
+            </div>
+
+            <div class="progress-info">
+                <p>Practice Mode: Listen and learn Cherokee pronunciation</p>
+                <p id="wordsCount">Words learned: 0</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/speaking-practice.js"></script>
+</body>
+</html>
